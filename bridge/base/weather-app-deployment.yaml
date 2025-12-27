@@ -1,0 +1,35 @@
+#! weather-app-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: weather-app
+    namespace: weather-app
+    labels:
+        com.docker.compose.project: weather-app
+        com.docker.compose.service: weather-app
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: weather-app
+            com.docker.compose.service: weather-app
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: weather-app
+                com.docker.compose.service: weather-app
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: weather-app
+                  image: weather-app-weather-app
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: API_KEY
+                      value: "1b1c3dd80cc3ea9af60ab480bcd310ff"
+                  ports:
+                    - name: weather-ap-4000
+                      containerPort: 4000

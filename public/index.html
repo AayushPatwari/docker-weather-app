@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="page">
+
+  <div class="container">
+    <h1>🌦 Weather App</h1>
+    <p class="subtitle">Live weather of any city</p>
+
+    <div class="search-box">
+      <input type="text" id="city" placeholder="Enter city name" />
+      <button onclick="getWeather()">Check Weather</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+function iconFor(desc){
+  desc = desc.toLowerCase();
+  if(desc.includes("clear")) return "☀️";
+  if(desc.includes("cloud")) return "☁️";
+  if(desc.includes("rain")) return "🌧️";
+  if(desc.includes("haze") || desc.includes("mist")) return "🌫️";
+  if(desc.includes("snow")) return "❄️";
+  return "🌦️";
+}
+
+function setBackground(desc){
+  const page = document.getElementById("page");
+  desc = desc.toLowerCase();
+  if(desc.includes("clear")) page.className = "sunny";
+  else if(desc.includes("rain")) page.className = "rainy";
+  else if(desc.includes("cloud")) page.className = "cloudy";
+  else page.className = "default";
+}
+
+function getWeather(){
+  const city = document.getElementById("city").value.trim();
+  const result = document.getElementById("result");
+
+  if(!city){
+    result.innerHTML = "⚠️ Please enter a city name";
+    return;
+  }
+
+  result.innerHTML = "⏳ Loading...";
+
+  fetch(`/weather?city=${city}`)
+    .then(res => res.json())
+    .then(data => {
+      if(data.error){
+        result.innerHTML = "❌ City not found";
+      } else {
+        setBackground(data.weather);
+        result.innerHTML = `
+          <h2>${data.city}</h2>
+          <div class="icon">${iconFor(data.weather)}</div>
+          <p class="temp">${data.temperature}°C</p>
+          <p>💧 Humidity: ${data.humidity}%</p>
+          <p>☁ Weather: ${data.weather}</p>
+        `;
+      }
+    });
+}
+</script>
+
+</body>
+</html>

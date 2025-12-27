@@ -1,0 +1,21 @@
+# check if there is at least one published port
+
+#! weather-app-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: weather-app-published
+    namespace: weather-app
+    labels:
+        com.docker.compose.project: weather-app
+        com.docker.compose.service: weather-app
+spec:
+    selector:
+        com.docker.compose.project: weather-app
+        com.docker.compose.service: weather-app
+    ports:
+        - name: weather-ap-4000
+          port: 4000
+          protocol: TCP
+          targetPort: weather-ap-4000
